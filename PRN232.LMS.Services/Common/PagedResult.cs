@@ -2,9 +2,7 @@
 
 public class PagedResult<T>
 {
-    public IEnumerable<T> Items { get; set; }
-        = new List<T>();
+    public List<T> Items { get; set; } = new();
 
-    public Pagination Pagination { get; set; }
-        = null!;
+    public Pagination Pagination { get; set; } = null!;
 }

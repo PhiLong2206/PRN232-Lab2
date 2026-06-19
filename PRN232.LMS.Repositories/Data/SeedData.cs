@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PRN232.LMS.Repositories.Entities;
+using BCrypt.Net;
 
 namespace PRN232.LMS.Repositories.Data;
 
@@ -67,11 +68,29 @@ public static class SeedData
                 Status = i % 3 == 0 ? "Inactive" : "Active"
             });
         }
+        var users = new List<User>
+{
+    new User
+    {
+        UserId = 1,
+        Username = "admin",
+        PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
+        Role = "Admin"
+    },
+    new User
+    {
+        UserId = 2,
+        Username = "student",
+        PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
+        Role = "Student"
+    }
+};
 
         modelBuilder.Entity<Semester>().HasData(semesters);
         modelBuilder.Entity<Subject>().HasData(subjects);
         modelBuilder.Entity<Course>().HasData(courses);
         modelBuilder.Entity<Student>().HasData(students);
         modelBuilder.Entity<Enrollment>().HasData(enrollments);
+        modelBuilder.Entity<User>().HasData(users);
     }
 }

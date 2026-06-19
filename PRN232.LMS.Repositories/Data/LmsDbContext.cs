@@ -19,6 +19,9 @@ public class LmsDbContext : DbContext
     public DbSet<Student> Students { get; set; }
 
     public DbSet<Enrollment> Enrollments { get; set; }
+    public DbSet<User> Users { get; set; }
+
+    public DbSet<RefreshToken> RefreshTokens { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -40,9 +43,15 @@ public class LmsDbContext : DbContext
             .HasForeignKey(x => x.StudentId);
 
         modelBuilder.Entity<Enrollment>()
-            .HasOne(x => x.Course)
-            .WithMany(x => x.Enrollments)
-            .HasForeignKey(x => x.CourseId);
+     .HasOne(x => x.Course)
+     .WithMany(x => x.Enrollments)
+     .HasForeignKey(x => x.CourseId);
+
+        modelBuilder.Entity<RefreshToken>()
+            .HasOne(x => x.User)
+            .WithMany(x => x.RefreshTokens)
+            .HasForeignKey(x => x.UserId);
+
         SeedData.Seed(modelBuilder);
     }
 }

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.API\\PRN232.LMS.API.csproj": {}
+    "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.API\\PRN232.LMS.API.csproj": {}
   },
   "projects": {
-    "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.API\\PRN232.LMS.API.csproj": {
+    "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.API\\PRN232.LMS.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.API\\PRN232.LMS.API.csproj",
+        "projectUniqueName": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.API\\PRN232.LMS.API.csproj",
         "projectName": "PRN232.LMS.API",
-        "projectPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.API\\PRN232.LMS.API.csproj",
+        "projectPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.API\\PRN232.LMS.API.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.API\\obj\\",
+        "outputPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -32,8 +32,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj": {
-                "projectPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj"
+              "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj": {
+                "projectPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj"
               }
             }
           }
@@ -54,6 +54,26 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "Asp.Versioning.Mvc": {
+              "target": "Package",
+              "version": "[8.1.0, )"
+            },
+            "Asp.Versioning.Mvc.ApiExplorer": {
+              "target": "Package",
+              "version": "[8.1.0, )"
+            },
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.0.3, )"
+            },
+            "FluentValidation.AspNetCore": {
+              "target": "Package",
+              "version": "[11.3.1, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[8.0.11, )"
+            },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
@@ -62,7 +82,11 @@
             },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
-              "version": "[10.1.7, )"
+              "version": "[6.6.2, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[7.1.2, )"
             }
           },
           "imports": [
@@ -106,14 +130,14 @@
         }
       }
     },
-    "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj": {
+    "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj",
+        "projectUniqueName": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj",
         "projectName": "PRN232.LMS.Repositories",
-        "projectPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj",
+        "projectPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Repositories\\obj\\",
+        "outputPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Repositories\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -152,6 +176,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.0.3, )"
+            },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[8.0.8, )"
@@ -201,14 +229,14 @@
         }
       }
     },
-    "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj": {
+    "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj",
+        "projectUniqueName": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj",
         "projectName": "PRN232.LMS.Services",
-        "projectPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj",
+        "projectPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Services\\obj\\",
+        "outputPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Services\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -229,8 +257,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj": {
-                "projectPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj"
+              "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj": {
+                "projectPath": "D:\\Ki_8_FPT\\PRN232\\PRN232.LMS.Lab2\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj"
               }
             }
           }
@@ -251,9 +279,17 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[12.1.1, )"
+            },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[8.0.8, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[7.1.2, )"
             }
           },
           "imports": [

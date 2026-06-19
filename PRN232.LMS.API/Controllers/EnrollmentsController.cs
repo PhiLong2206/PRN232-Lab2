@@ -1,12 +1,19 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PRN232.LMS.Services.Common;
 using PRN232.LMS.Services.Interfaces;
 using PRN232.LMS.Services.RequestModels;
+using PRN232.LMS.Services.ResponseModels;
 
 namespace PRN232.LMS.API.Controllers;
 
-[Route("api/enrollments")]
 [ApiController]
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/enrollments")]
+[Produces("application/json", "application/xml")]
+[Authorize]
 public class EnrollmentsController : ControllerBase
 {
     private readonly IEnrollmentService _enrollmentService;
@@ -18,18 +25,24 @@ public class EnrollmentsController : ControllerBase
     }
 
     [HttpGet]
+    [ProducesResponseType(typeof(ApiResponse<PagedResult<EnrollmentResponse>>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status406NotAcceptable)]
     public async Task<IActionResult> GetAll(
         [FromQuery] QueryParameters query)
     {
-        return Ok(await _enrollmentService
-            .GetAllAsync(query));
+        var result = await _enrollmentService.GetAllAsync(query);
+
+        return Ok(result);
     }
 
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(int id)
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(ApiResponse<EnrollmentResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status406NotAcceptable)]
+    public async Task<IActionResult> GetById(
+        [FromRoute] int id)
     {
-        var result = await _enrollmentService
-            .GetByIdAsync(id);
+        var result = await _enrollmentService.GetByIdAsync(id);
 
         if (!result.Success)
         {
@@ -39,26 +52,43 @@ public class EnrollmentsController : ControllerBase
         return Ok(result);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
+    [Consumes("application/json")]
+    [ProducesResponseType(typeof(ApiResponse<EnrollmentResponse>), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status406NotAcceptable)]
     public async Task<IActionResult> Create(
-        EnrollmentCreateRequest request)
+        [FromBody] EnrollmentCreateRequest request)
     {
-        var result = await _enrollmentService
-            .CreateAsync(request);
+        var result = await _enrollmentService.CreateAsync(request);
+
+        if (!result.Success)
+        {
+            return BadRequest(result);
+        }
 
         return CreatedAtAction(
             nameof(GetById),
-            new { id = result.Data!.EnrollmentId },
+            new
+            {
+                version = "1.0",
+                id = result.Data!.EnrollmentId
+            },
             result);
     }
 
-    [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")]
+    [HttpPut("{id:int}")]
+    [Consumes("application/json")]
+    [ProducesResponseType(typeof(ApiResponse<EnrollmentResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status406NotAcceptable)]
     public async Task<IActionResult> Update(
-        int id,
-        EnrollmentUpdateRequest request)
+        [FromRoute] int id,
+        [FromBody] EnrollmentUpdateRequest request)
     {
-        var result = await _enrollmentService
-            .UpdateAsync(id, request);
+        var result = await _enrollmentService.UpdateAsync(id, request);
 
         if (!result.Success)
         {
@@ -68,11 +98,15 @@ public class EnrollmentsController : ControllerBase
         return Ok(result);
     }
 
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> Delete(int id)
+    [Authorize(Roles = "Admin")]
+    [HttpDelete("{id:int}")]
+    [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status406NotAcceptable)]
+    public async Task<IActionResult> Delete(
+        [FromRoute] int id)
     {
-        var result = await _enrollmentService
-            .DeleteAsync(id);
+        var result = await _enrollmentService.DeleteAsync(id);
 
         if (!result.Success)
         {
@@ -82,3 +116,4 @@ public class EnrollmentsController : ControllerBase
         return Ok(result);
     }
 }
+

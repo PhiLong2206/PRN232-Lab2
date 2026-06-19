@@ -80,7 +80,8 @@ public class StudentService : IStudentService
 
         var result = new PagedResultObject
         {
-            Items = FieldSelector.SelectFields<StudentResponse>(items, query.Fields),
+            Items = FieldSelector.SelectFields<StudentResponse>(items, query.Fields)
+                .ToList(),
 
             Pagination = new Pagination
             {
