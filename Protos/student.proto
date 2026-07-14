@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option csharp_namespace = "PRN232.LMS.StudentService.Grpc";
+
+service StudentGrpcService {
+  rpc CheckStudentExists (StudentExistsRequest) returns (StudentExistsResponse);
+  rpc GetStudentById (StudentRequest) returns (StudentResponse);
+}
+
+message StudentExistsRequest {
+  int32 student_id = 1;
+}
+
+message StudentExistsResponse {
+  bool exists = 2;
+  bool is_active = 3;
+}
+
+message StudentRequest {
+  int32 student_id = 1;
+}
+
+message StudentResponse {
+  int32 student_id = 1;
+  string full_name = 2;
+  string email = 3;
+  string date_of_birth = 4;
+}

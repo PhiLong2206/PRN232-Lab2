@@ -6,12 +6,11 @@ using PRN232.LMS.Services.Interfaces;
 using PRN232.LMS.Services.RequestModels.Auth;
 using PRN232.LMS.Services.ResponseModels.Auth;
 
-namespace PRN232.LMS.API.Controllers;
 
 [ApiController]
 [ApiVersion("1.0")]
-[Route("api/v{version:apiVersion}/auth")]
-[Produces("application/json", "application/xml")]
+[Route("api/auth")]
+[Route("api/v1/auth")]
 public class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;

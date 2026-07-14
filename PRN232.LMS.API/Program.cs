@@ -11,7 +11,7 @@ using System.Text;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using PRN232.LMS.Services.Validators;
-using PRN232.LMS.API.Middlewares;
+using PRN232.LMS.API.Middleware;
 using System;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -142,13 +142,13 @@ app.UseSwaggerUI(options =>
     options.SwaggerEndpoint("/swagger/v2/swagger.json", "PRN232 LMS API v2");
 });
 
-app.UseHttpsRedirection();
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();
-app.UseAuthentication();
-app.UseResponseCaching();
 
+app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseResponseCaching();
 
 app.MapControllers();
 
